@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bavsvlr4jqbvm"]
+
+[ext_resource type="Script" uid="uid://b7oytg7jh3lrj" path="res://slop/test.gd" id="1_dvpgm"]
+[ext_resource type="Script" uid="uid://boswwj7ph00ip" path="res://slop/costume_1.gd" id="2_shbpn"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_shbpn"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_fcwqi"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1654j"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_10y6j"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6dsns"]
+
+[node name="Test" type="Node2D" unique_id=1404055084]
+script = ExtResource("1_dvpgm")
+
+[node name="costume1" type="MeshInstance2D" parent="." unique_id=1890830779]
+mesh = SubResource("BoxMesh_shbpn")
+script = ExtResource("2_shbpn")
+
+[node name="costume2" type="MeshInstance2D" parent="." unique_id=999144898]
+mesh = SubResource("BoxMesh_fcwqi")
+
+[node name="costume3" type="MeshInstance2D" parent="costume2" unique_id=320571458]
+mesh = SubResource("BoxMesh_1654j")
+
+[node name="costume4" type="MeshInstance2D" parent="." unique_id=2006087637]
+mesh = SubResource("BoxMesh_10y6j")
+
+[node name="costume5" type="MeshInstance2D" parent="costume4" unique_id=1960919830]
+mesh = SubResource("BoxMesh_6dsns")

@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cmnc1s6xqggt5"]
 
 [ext_resource type="PackedScene" uid="uid://jj6bkcmrgfia" path="res://Objects/gameplay.tscn" id="1_bk3v5"]
-[ext_resource type="PackedScene" uid="uid://dtou0juokk1cc" path="res://player.tscn" id="2_1r4le"]
+[ext_resource type="PackedScene" uid="uid://dtou0juokk1cc" path="res://Game/player.tscn" id="2_1r4le"]
 [ext_resource type="PackedScene" uid="uid://cu05jjxjvsbep" path="res://Objects/mistletoe.tscn" id="3_7raqb"]
 
 [node name="Game" type="Node2D" unique_id=1362122546]

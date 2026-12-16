@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dtou0juokk1cc"]
+
+[ext_resource type="Script" uid="uid://bpg353bgyjafi" path="res://Game/player.gd" id="1_kwoj6"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_u3tdn"]
+radius = 18.0
+height = 80.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xs8fy"]
+radius = 18.0
+height = 80.0
+
+[node name="Player" type="CharacterBody2D" unique_id=743858521]
+script = ExtResource("1_kwoj6")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=151901606]
+position = Vector2(9.536743e-07, 0)
+mesh = SubResource("CapsuleMesh_u3tdn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=419566447]
+visible = false
+position = Vector2(9.536743e-07, 0)
+shape = SubResource("CapsuleShape2D_xs8fy")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=841696377]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=471092343]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1945297612]
+position = Vector2(9.536743e-07, 0)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_xs8fy")
