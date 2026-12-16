@@ -18,6 +18,11 @@ extends Node2D
 # .instantiate()
 
 
+# + - * / % 
+
+# == <= >=
+
+
 
 #@export var health: int = 10
 
@@ -25,6 +30,8 @@ extends Node2D
 func _ready() -> void:
 	costume5.position = Vector2(10, 10)
 	print("😱😱😱")
+	randf_range(1.1, 1.9)
+	randi_range(1, 67)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

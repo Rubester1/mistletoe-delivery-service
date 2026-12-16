@@ -4,6 +4,7 @@ class_name Player
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -580.0
+var looking_direction: String = "Right"
 
 
 func _physics_process(delta: float) -> void:
