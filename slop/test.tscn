@@ -17,6 +17,7 @@
 script = ExtResource("1_dvpgm")
 
 [node name="costume1" type="MeshInstance2D" parent="." unique_id=1890830779]
+visible = false
 mesh = SubResource("BoxMesh_shbpn")
 script = ExtResource("2_shbpn")
 
@@ -24,10 +25,13 @@ script = ExtResource("2_shbpn")
 mesh = SubResource("BoxMesh_fcwqi")
 
 [node name="costume3" type="MeshInstance2D" parent="costume2" unique_id=320571458]
+position = Vector2(4, -3)
 mesh = SubResource("BoxMesh_1654j")
 
 [node name="costume4" type="MeshInstance2D" parent="." unique_id=2006087637]
+visible = false
 mesh = SubResource("BoxMesh_10y6j")
 
 [node name="costume5" type="MeshInstance2D" parent="costume4" unique_id=1960919830]
+visible = false
 mesh = SubResource("BoxMesh_6dsns")
