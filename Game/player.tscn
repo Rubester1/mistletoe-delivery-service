@@ -71,6 +71,7 @@ mesh = SubResource("SphereMesh_aiodd")
 
 [node name="RayCast2D" type="RayCast2D" parent="Hands" unique_id=1214041021]
 rotation = 4.712389
+target_position = Vector2(7.1549283e-07, 60)
 
 [connection signal="body_entered" from="Hands/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Hands/Area2D" to="." method="_on_area_2d_body_exited"]

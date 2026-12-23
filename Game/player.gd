@@ -7,11 +7,14 @@ const JUMP_VELOCITY = -580.0*1.5
 var looking_direction: String = "Right"
 
 var can_grab_object: RigidBody2D
-var holding_object: bool = false
+var holding_object := false
 @onready var raycast :RayCast2D = $"Hands/RayCast2D"
+@onready var mistletoe = get_node("../Mistletoe")
 
 var direction := Input.get_axis("left", "right")
 var can_walljump := false
+var can_pull := false
+var can_move := true
 
 @export var coyote_duration: float = 0.1
 var coyote_timer: float = 0.0
@@ -24,8 +27,11 @@ func _physics_process(delta: float) -> void:
 		if is_on_wall_only() and direction == -get_wall_normal().x and velocity.y > 0:
 				velocity.y = 250
 				if can_walljump and Input.is_action_just_pressed("jump"):
+					can_move = false
 					velocity = Vector2(get_wall_normal().x*SPEED, JUMP_VELOCITY/1.2)
 					can_walljump = false
+					await get_tree().create_timer(0.2).timeout
+					can_move = true
 		else:
 			if holding_object:
 				velocity += (get_gravity()*3.5) * delta
@@ -33,6 +39,7 @@ func _physics_process(delta: float) -> void:
 				velocity += (get_gravity()*3.5/1.5) * delta
 	else:
 		can_walljump = true
+		can_pull = true
 		coyote_timer = coyote_duration
 		
 
@@ -44,10 +51,10 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	direction = Input.get_axis("left", "right")
-	if direction:
+	if direction and can_move:
 		velocity.x = direction * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+	elif can_move:
+		velocity.x = move_toward(velocity.x, 0, SPEED-SPEED/3)
 	
 	if get_global_mouse_position().x < position.x:
 		$CanMirror.scale.x = -1
@@ -73,12 +80,19 @@ func _physics_process(delta: float) -> void:
 				can_grab_object.reparent(get_parent())
 				can_grab_object.freeze = false
 				can_grab_object.linear_velocity = Vector2(0,0)
-				print(get_global_mouse_position())
-				can_grab_object.linear_velocity = can_grab_object.position.direction_to(get_global_mouse_position())*500
+				#print(get_global_mouse_position())
+				can_grab_object.linear_velocity = can_grab_object.position.direction_to(get_global_mouse_position())*450
 				#if not can_grab_object.is_on_wall():
 				await get_tree().create_timer(0.1).timeout
 				can_grab_object.get_node("CollisionShape2D").disabled = false
 				can_grab_object = null
+	else:
+		if Input.is_action_just_pressed("pull") and can_pull:
+			can_move = false
+			self.velocity = self.position.direction_to(mistletoe.position)*850
+			can_pull = false
+			await get_tree().create_timer(0.2).timeout
+			can_move = true
 	
 	
 
@@ -87,10 +101,11 @@ func _physics_process(delta: float) -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	can_grab_object = body
+	can_move = true
 	#print(body)
 	#print(can_grab_object)
 
-func _on_area_2d_body_exited(body: Node2D) -> void:
+func _on_area_2d_body_exited(_body: Node2D) -> void:
 	if not holding_object:
 		can_grab_object = null
 	#print(body)
