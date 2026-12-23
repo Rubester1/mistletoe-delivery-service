@@ -40,10 +40,13 @@ func reset():
 	
 	velocity = Vector2(0, 0)
 	mistletoe.linear_velocity = Vector2(0, 0)
-	mistletoe.teleport_ball_to = respawn_location + Vector2(40, 0)
-	
+	mistletoe.teleport_ball_to = respawn_location + Vector2(60, 0)
+	mistletoe.linear_velocity = Vector2(0, 0)
+	mistletoe.linear_velocity = Vector2(0, 0)
+	mistletoe.linear_velocity = Vector2(0, 0)
+	mistletoe.linear_velocity = Vector2(0, 0)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("restart"):
 		reset()
 
@@ -151,4 +154,5 @@ func _on_area_2d_body_exited(_body: Node2D) -> void:
 
 
 func _on_death_hitbox_body_entered(body: Node2D) -> void:
+	print(body)
 	reset()

@@ -19,6 +19,10 @@ radius = 20.09975
 
 [sub_resource type="SphereMesh" id="SphereMesh_aiodd"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kwoj6"]
+radius = 18.5
+height = 81.0
+
 [node name="Player" type="CharacterBody2D" unique_id=743858521]
 collision_layer = 13
 collision_mask = 13
@@ -36,7 +40,6 @@ scale = Vector2(0.25028348, 1.3750002)
 mesh = SubResource("SphereMesh_fcwqi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=419566447]
-visible = false
 position = Vector2(9.536743e-07, 0)
 shape = SubResource("CapsuleShape2D_xs8fy")
 
@@ -78,10 +81,12 @@ target_position = Vector2(7.1549283e-07, 60)
 [node name="FloorRayCast2D" type="RayCast2D" parent="." unique_id=2034623337]
 
 [node name="DeathHitbox" type="Area2D" parent="." unique_id=1722364869]
+collision_layer = 16
+collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DeathHitbox" unique_id=918312193]
 position = Vector2(9.536743e-07, 0)
-shape = SubResource("CapsuleShape2D_xs8fy")
+shape = SubResource("CapsuleShape2D_kwoj6")
 
 [connection signal="body_entered" from="Hands/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Hands/Area2D" to="." method="_on_area_2d_body_exited"]
