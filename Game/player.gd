@@ -2,12 +2,13 @@ extends CharacterBody2D
 class_name Player
 
 
-const SPEED = 400.0
+const SPEED = 350.0
 const JUMP_VELOCITY = -580.0*1.5
 var looking_direction: String = "Right"
 
 var can_grab_object: RigidBody2D
 var holding_object: bool = false
+@onready var raycast :RayCast2D = $"Hands/RayCast2D"
 
 var direction := Input.get_axis("left", "right")
 var can_walljump := false
@@ -28,7 +29,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			if holding_object:
 				velocity += (get_gravity()*3.5) * delta
-			else:
+			elif not holding_object:
 				velocity += (get_gravity()*3.5/1.5) * delta
 	else:
 		can_walljump = true
@@ -57,19 +58,27 @@ func _physics_process(delta: float) -> void:
 
 	if can_grab_object != null and Input.is_action_just_pressed("pick up"):
 		can_grab_object.reparent($Hands)
-		can_grab_object.position = Vector2(30, 0)
+		can_grab_object.position = Vector2(50, 0)
 		can_grab_object.freeze = true
+		can_grab_object.linear_velocity = Vector2(0,0)
 		can_grab_object.get_node("CollisionShape2D").disabled = true
 		holding_object = true
 
 	if holding_object == true:
 		if Input.is_action_just_pressed("throw"):
-			can_grab_object.reparent(get_parent())
-			can_grab_object.freeze = false
-			can_grab_object.linear_velocity = can_grab_object.linear_velocity.direction_to(get_global_mouse_position())*500
-			#if not can_grab_object.is_on_wall():
-			await get_tree().create_timer(0.05).timeout
-			can_grab_object.get_node("CollisionShape2D").disabled = false
+			if raycast.is_colliding():
+				print("Cannot drop now")
+			else:
+				holding_object = false
+				can_grab_object.reparent(get_parent())
+				can_grab_object.freeze = false
+				can_grab_object.linear_velocity = Vector2(0,0)
+				print(get_global_mouse_position())
+				can_grab_object.linear_velocity = can_grab_object.position.direction_to(get_global_mouse_position())*500
+				#if not can_grab_object.is_on_wall():
+				await get_tree().create_timer(0.1).timeout
+				can_grab_object.get_node("CollisionShape2D").disabled = false
+				can_grab_object = null
 	
 	
 

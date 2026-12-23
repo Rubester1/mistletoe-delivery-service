@@ -69,5 +69,8 @@ position = Vector2(30, 9.536743e-07)
 scale = Vector2(10.01134, 10.000002)
 mesh = SubResource("SphereMesh_aiodd")
 
+[node name="RayCast2D" type="RayCast2D" parent="Hands" unique_id=1214041021]
+rotation = 4.712389
+
 [connection signal="body_entered" from="Hands/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Hands/Area2D" to="." method="_on_area_2d_body_exited"]
