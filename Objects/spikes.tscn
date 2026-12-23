@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cehf1r5460qml"]
+
+[ext_resource type="Texture2D" uid="uid://mav2qdqeufvf" path="res://Textures/SpikedBlock.png" id="1_ecvnm"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jpolu"]
+texture = ExtResource("1_ecvnm")
+texture_region_size = Vector2i(50, 50)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25, -25, 25, -25, 25, 25, -25, 25)
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_fwxkx"]
+tile_size = Vector2i(50, 50)
+physics_layer_0/collision_layer = 17
+physics_layer_0/collision_mask = 17
+sources/0 = SubResource("TileSetAtlasSource_jpolu")
+
+[node name="Spikes" type="TileMapLayer" unique_id=748112069]
+tile_set = SubResource("TileSet_fwxkx")

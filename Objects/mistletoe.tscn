@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cu05jjxjvsbep"]
 
+[ext_resource type="Script" uid="uid://dadrf23ucwapk" path="res://Objects/mistletoe.gd" id="1_aiodd"]
+
 [sub_resource type="SphereMesh" id="SphereMesh_1r4le"]
 radius = 20.0
 height = 40.0
@@ -11,6 +13,8 @@ radius = 20.0
 collision_layer = 3
 collision_mask = 3
 mass = 0.25
+can_sleep = false
+script = ExtResource("1_aiodd")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1032498491]
 modulate = Color(1, 0.31854382, 0.3040402, 1)

@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dtou0juokk1cc"]
+
+[ext_resource type="Script" uid="uid://bpg353bgyjafi" path="res://Game/player.gd" id="1_kwoj6"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_u3tdn"]
+radius = 18.0
+height = 80.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_fcwqi"]
+radius = 8.0
+height = 8.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xs8fy"]
+radius = 18.0
+height = 80.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bvuba"]
+radius = 20.09975
+
+[sub_resource type="SphereMesh" id="SphereMesh_aiodd"]
+
+[node name="Player" type="CharacterBody2D" unique_id=743858521]
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("1_kwoj6")
+
+[node name="CanMirror" type="Node2D" parent="." unique_id=101500874]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="CanMirror" unique_id=151901606]
+position = Vector2(9.536743e-07, 0)
+mesh = SubResource("CapsuleMesh_u3tdn")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="CanMirror" unique_id=1865155362]
+position = Vector2(18, -18)
+scale = Vector2(0.25028348, 1.3750002)
+mesh = SubResource("SphereMesh_fcwqi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=419566447]
+visible = false
+position = Vector2(9.536743e-07, 0)
+shape = SubResource("CapsuleShape2D_xs8fy")
+
+[node name="Hands" type="Node2D" parent="." unique_id=1548321024]
+
+[node name="Area2D" type="Area2D" parent="Hands" unique_id=471092343]
+position = Vector2(30, 9.536743e-07)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hands/Area2D" unique_id=1945297612]
+position = Vector2(9.536743e-07, 0)
+rotation = -1.5707964
+shape = SubResource("CircleShape2D_bvuba")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Hands" unique_id=903523293]
+modulate = Color(0.68307734, 0.6830774, 0.68307734, 1)
+position = Vector2(30, -7.999999)
+scale = Vector2(10.01134, 10.000002)
+mesh = SubResource("SphereMesh_aiodd")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="Hands" unique_id=1829077506]
+modulate = Color(0.68307734, 0.6830774, 0.68307734, 1)
+position = Vector2(30, 8.000001)
+scale = Vector2(10.01134, 10.000002)
+mesh = SubResource("SphereMesh_aiodd")
+
+[node name="HoldSpace" type="MeshInstance2D" parent="Hands" unique_id=962354053]
+visible = false
+modulate = Color(0.68307734, 0.6830774, 0.68307734, 1)
+position = Vector2(30, 9.536743e-07)
+scale = Vector2(10.01134, 10.000002)
+mesh = SubResource("SphereMesh_aiodd")
+
+[node name="RayCast2D" type="RayCast2D" parent="Hands" unique_id=1214041021]
+rotation = 4.712389
+target_position = Vector2(7.1549283e-07, 60)
+
+[node name="FloorRayCast2D" type="RayCast2D" parent="." unique_id=2034623337]
+
+[connection signal="body_entered" from="Hands/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Hands/Area2D" to="." method="_on_area_2d_body_exited"]

@@ -20,6 +20,8 @@ radius = 20.09975
 [sub_resource type="SphereMesh" id="SphereMesh_aiodd"]
 
 [node name="Player" type="CharacterBody2D" unique_id=743858521]
+collision_layer = 13
+collision_mask = 13
 script = ExtResource("1_kwoj6")
 
 [node name="CanMirror" type="Node2D" parent="." unique_id=101500874]
@@ -73,5 +75,14 @@ mesh = SubResource("SphereMesh_aiodd")
 rotation = 4.712389
 target_position = Vector2(7.1549283e-07, 60)
 
+[node name="FloorRayCast2D" type="RayCast2D" parent="." unique_id=2034623337]
+
+[node name="DeathHitbox" type="Area2D" parent="." unique_id=1722364869]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathHitbox" unique_id=918312193]
+position = Vector2(9.536743e-07, 0)
+shape = SubResource("CapsuleShape2D_xs8fy")
+
 [connection signal="body_entered" from="Hands/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Hands/Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="DeathHitbox" to="." method="_on_death_hitbox_body_entered"]

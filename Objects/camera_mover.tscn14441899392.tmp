@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c4x6n5erbyujy"]
+
+[ext_resource type="Script" uid="uid://7yit0k6yfsqt" path="res://camera_movement.gd" id="1_ytu6e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4hnj1"]
+size = Vector2(1920, 1080)
+
+[node name="CameraMover" type="Node2D" unique_id=2031941984]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_ytu6e")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=142763510]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1572496531]
+shape = SubResource("RectangleShape2D_4hnj1")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
