@@ -33,7 +33,7 @@ func reset():
 		can_grab_object.reparent(get_parent())
 		can_grab_object.freeze = false
 		can_grab_object.linear_velocity = Vector2(0,0)
-		await get_tree().create_timer(0.1).timeout
+		await get_tree().create_timer(0.01).timeout
 		if can_grab_object != null:
 			can_grab_object.get_node("CollisionShape2D").disabled = false
 		can_grab_object = null
@@ -111,7 +111,7 @@ func _physics_process(delta: float) -> void:
 				can_grab_object.freeze = false
 				can_grab_object.linear_velocity = Vector2(0,0)
 				can_grab_object.linear_velocity = can_grab_object.position.direction_to(get_global_mouse_position())*650
-				await get_tree().create_timer(0.1).timeout
+				await get_tree().create_timer(0.01).timeout
 				if can_grab_object != null:
 					can_grab_object.get_node("CollisionShape2D").disabled = false
 				can_grab_object = null

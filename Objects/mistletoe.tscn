@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://cu05jjxjvsbep"]
 
 [ext_resource type="Script" uid="uid://dadrf23ucwapk" path="res://Objects/mistletoe.gd" id="1_aiodd"]
+[ext_resource type="Texture2D" uid="uid://biewgsk6w15n0" path="res://Textures/pixil-frame-0(3).png" id="2_oyeqq"]
+[ext_resource type="Texture2D" uid="uid://fget1t2c1a" path="res://Textures/pixil-frame-0(4).png" id="3_lniik"]
+[ext_resource type="Texture2D" uid="uid://debgtadihhj4p" path="res://Textures/pixil-frame-0(5).png" id="4_y0unr"]
+[ext_resource type="Texture2D" uid="uid://c3otttvqf7rnl" path="res://Textures/pixil-frame-0(6).png" id="5_j8wn1"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_1r4le"]
 radius = 20.0
@@ -17,8 +21,29 @@ can_sleep = false
 script = ExtResource("1_aiodd")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1032498491]
+visible = false
 modulate = Color(1, 0.31854382, 0.3040402, 1)
 mesh = SubResource("SphereMesh_1r4le")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1887819876]
 shape = SubResource("CircleShape2D_7raqb")
+
+[node name="Old" type="Sprite2D" parent="." unique_id=1091017147]
+visible = false
+position = Vector2(-1, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_oyeqq")
+
+[node name="2 Layers" type="Sprite2D" parent="." unique_id=1721428034]
+visible = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_lniik")
+
+[node name="4 Layers" type="Sprite2D" parent="." unique_id=159204053]
+visible = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_y0unr")
+
+[node name="8 Layers" type="Sprite2D" parent="." unique_id=1200514783]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_j8wn1")
